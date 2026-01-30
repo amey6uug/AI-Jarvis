@@ -1,0 +1,89 @@
+name: Android APK Build
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'android-agent/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'android-agent/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+        cache: 'gradle'
+        
+    - name: Grant execute permission for gradlew
+      run: chmod +x android-agent/gradlew
+      
+    - name: Cache Gradle packages
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.gradle/caches
+          ~/.gradle/wrapper
+        key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+        restore-keys: |
+          ${{ runner.os }}-gradle-
+          
+    - name: Build Debug APK
+      working-directory: ./android-agent
+      run: ./gradlew assembleDebug --stacktrace --no-daemon
+      
+    - name: Build Release APK (unsigned)
+      working-directory: ./android-agent
+      run: ./gradlew assembleRelease --stacktrace --no-daemon
+      continue-on-error: true
+      
+    - name: Upload Debug APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: jarvis-agent-debug
+        path: android-agent/app/build/outputs/apk/debug/app-debug.apk
+        retention-days: 30
+        
+    - name: Upload Release APK
+      uses: actions/upload-artifact@v4
+      if: success()
+      with:
+        name: jarvis-agent-release
+        path: android-agent/app/build/outputs/apk/release/app-release-unsigned.apk
+        retention-days: 90
+        
+    - name: Get APK info
+      working-directory: ./android-agent
+      run: |
+        echo "### APK Build Information" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "**Debug APK:**" >> $GITHUB_STEP_SUMMARY
+        ls -lh app/build/outputs/apk/debug/app-debug.apk >> $GITHUB_STEP_SUMMARY || true
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "**Release APK:**" >> $GITHUB_STEP_SUMMARY
+        ls -lh app/build/outputs/apk/release/app-release-unsigned.apk >> $GITHUB_STEP_SUMMARY || true
+        
+    - name: Run Lint
+      working-directory: ./android-agent
+      run: ./gradlew lint --no-daemon
+      continue-on-error: true
+      
+    - name: Upload Lint Results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: lint-results
+        path: android-agent/app/build/reports/lint-results*.html
+        retention-days: 7

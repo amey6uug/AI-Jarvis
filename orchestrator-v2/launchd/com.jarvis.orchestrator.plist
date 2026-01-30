@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.jarvis.orchestrator</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/node</string>
+        <string>/opt/jarvis/orchestrator-v2/dist/server.js</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/opt/jarvis/orchestrator-v2</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <key>StandardErrorPath</key>
+    <string>/opt/jarvis/orchestrator-v2/logs/error.log</string>
+
+    <key>StandardOutPath</key>
+    <string>/opt/jarvis/orchestrator-v2/logs/output.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>NODE_ENV</key>
+        <string>production</string>
+        <key>DB_ENCRYPTION_KEY</key>
+        <string>CHANGE_ME_IN_PRODUCTION</string>
+        <key>AUDIT_HMAC_SECRET</key>
+        <string>CHANGE_ME_IN_PRODUCTION</string>
+    </dict>
+
+    <key>UserName</key>
+    <string>jarvis</string>
+    <key>GroupName</key>
+    <string>staff</string>
+</dict>
+</plist>

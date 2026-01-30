@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jarvis Agent</string>
+    
+    <!-- Main Activity -->
+    <string name="status_paired">✅ Paired and Connected</string>
+    <string name="status_not_paired">❌ Not Paired</string>
+    <string name="btn_pair">Pair Device</string>
+    <string name="btn_repair">Re-pair</string>
+    <string name="btn_settings">Settings</string>
+    
+    <!-- Pairing Activity -->
+    <string name="pairing_title">Pair with Orchestrator</string>
+    <string name="pairing_instructions">Scan the QR code from your Jarvis Dashboard to pair this device</string>
+    <string name="btn_scan_qr">Scan QR Code</string>
+    <string name="pairing_in_progress">Pairing in progress…</string>
+    <string name="pairing_success">Pairing successful!</string>
+    <string name="pairing_failed">Pairing failed: %s</string>
+    <string name="scan_cancelled">Scan cancelled</string>
+    
+    <!-- Permissions -->
+    <string name="camera_permission_needed">Camera permission needed to scan QR code</string>
+    <string name="permission_denied">Permission denied</string>
+    
+    <!-- Service -->
+    <string name="service_starting">Starting Jarvis Agent…</string>
+    <string name="service_connected">Connected to orchestrator</string>
+    <string name="service_disconnected">Disconnected - reconnecting…</string>
+    <string name="service_not_paired">Not paired - scan QR code to pair</string>
+    
+    <!-- Commands -->
+    <string name="command_received">Command received: %s</string>
+    <string name="command_executed">Command executed successfully</string>
+    <string name="command_failed">Command failed: %s</string>
+    
+    <!-- Errors -->
+    <string name="error_network">Network error: %s</string>
+    <string name="error_permission">Permission required: %s</string>
+    <string name="error_unknown">Unknown error occurred</string>
+</resources>

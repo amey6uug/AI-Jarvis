@@ -1,0 +1,197 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Jarvis Command Schema",
+  "version": "1.0.0",
+  "commands": {
+    "open_url": {
+      "description": "Open a URL in the default browser",
+      "category": "web",
+      "requiresConfirmation": false,
+      "capabilities": ["web_access"],
+      "args": {
+        "url": {
+          "type": "string",
+          "required": true,
+          "pattern": "^https?://",
+          "description": "The URL to open"
+        }
+      }
+    },
+    "run_app": {
+      "description": "Launch an application",
+      "category": "system",
+      "requiresConfirmation": true,
+      "capabilities": ["app_launch"],
+      "args": {
+        "app_name": {
+          "type": "string",
+          "required": true,
+          "description": "Application name or path (must be in whitelist)"
+        }
+      }
+    },
+    "screenshot": {
+      "description": "Capture screen and return image",
+      "category": "screen",
+      "requiresConfirmation": false,
+      "capabilities": ["screen_capture"],
+      "args": {
+        "region": {
+          "type": "string",
+          "required": false,
+          "enum": ["full", "window", "selection"],
+          "default": "full"
+        }
+      }
+    },
+    "type_text": {
+      "description": "Simulate keyboard input",
+      "category": "input",
+      "requiresConfirmation": true,
+      "capabilities": ["keyboard_control"],
+      "args": {
+        "text": {
+          "type": "string",
+          "required": true,
+          "maxLength": 1000,
+          "description": "Text to type"
+        },
+        "delay_ms": {
+          "type": "integer",
+          "required": false,
+          "default": 50,
+          "min": 0,
+          "max": 1000
+        }
+      }
+    },
+    "system_notification": {
+      "description": "Show a system notification",
+      "category": "notification",
+      "requiresConfirmation": false,
+      "capabilities": ["notifications"],
+      "args": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "maxLength": 100
+        },
+        "message": {
+          "type": "string",
+          "required": true,
+          "maxLength": 500
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["low", "normal", "critical"],
+          "default": "normal"
+        }
+      }
+    },
+    "file_info": {
+      "description": "Get file or directory information",
+      "category": "filesystem",
+      "requiresConfirmation": false,
+      "capabilities": ["file_read"],
+      "args": {
+        "path": {
+          "type": "string",
+          "required": true,
+          "description": "File or directory path"
+        }
+      }
+    },
+    "get_system_info": {
+      "description": "Get system information (CPU, RAM, disk)",
+      "category": "system",
+      "requiresConfirmation": false,
+      "capabilities": ["system_info"],
+      "args": {}
+    },
+    "open_app": {
+      "description": "Open mobile app by package name (Android)",
+      "category": "mobile",
+      "requiresConfirmation": false,
+      "capabilities": ["app_launch"],
+      "platforms": ["android"],
+      "args": {
+        "package": {
+          "type": "string",
+          "required": true,
+          "description": "App package name (e.g., com.android.chrome)"
+        }
+      }
+    },
+    "get_battery": {
+      "description": "Get battery status (mobile)",
+      "category": "mobile",
+      "requiresConfirmation": false,
+      "capabilities": ["system_info"],
+      "platforms": ["android", "ios"],
+      "args": {}
+    },
+    "set_volume": {
+      "description": "Set device volume",
+      "category": "mobile",
+      "requiresConfirmation": false,
+      "capabilities": ["audio_control"],
+      "platforms": ["android"],
+      "args": {
+        "level": {
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 100,
+          "description": "Volume level (0-100)"
+        },
+        "stream": {
+          "type": "string",
+          "enum": ["media", "ring", "alarm"],
+          "default": "media"
+        }
+      }
+    }
+  },
+  "capabilities": {
+    "web_access": {
+      "description": "Access web resources",
+      "risk": "low"
+    },
+    "app_launch": {
+      "description": "Launch applications",
+      "risk": "medium"
+    },
+    "screen_capture": {
+      "description": "Capture screen content",
+      "risk": "medium"
+    },
+    "keyboard_control": {
+      "description": "Simulate keyboard input",
+      "risk": "high"
+    },
+    "notifications": {
+      "description": "Show system notifications",
+      "risk": "low"
+    },
+    "file_read": {
+      "description": "Read file metadata",
+      "risk": "low"
+    },
+    "file_write": {
+      "description": "Write or modify files",
+      "risk": "high"
+    },
+    "system_info": {
+      "description": "Read system information",
+      "risk": "low"
+    },
+    "audio_control": {
+      "description": "Control audio settings",
+      "risk": "low"
+    },
+    "remote_shell": {
+      "description": "Execute shell commands",
+      "risk": "critical"
+    }
+  }
+}

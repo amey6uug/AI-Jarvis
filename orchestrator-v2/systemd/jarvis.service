@@ -1,0 +1,31 @@
+[Unit]
+Description=Jarvis Next Gen Orchestrator
+Documentation=https://github.com/jarvis-next-gen
+After=network.target
+
+[Service]
+Type=simple
+User=jarvis
+Group=jarvis
+WorkingDirectory=/opt/jarvis/orchestrator-v2
+ExecStart=/usr/bin/node /opt/jarvis/orchestrator-v2/dist/server.js
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=jarvis-orchestrator
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/jarvis/orchestrator-v2/data /opt/jarvis/orchestrator-v2/logs
+
+# Environment
+Environment="NODE_ENV=production"
+Environment="DB_ENCRYPTION_KEY=CHANGE_ME_IN_PRODUCTION"
+Environment="AUDIT_HMAC_SECRET=CHANGE_ME_IN_PRODUCTION"
+
+[Install]
+WantedBy=multi-user.target

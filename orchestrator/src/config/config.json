@@ -1,0 +1,42 @@
+{
+  "server": {
+    "port": 3000,
+    "wsPort": 8080,
+    "host": "localhost",
+    "tls": {
+      "enabled": false,
+      "cert": "./certs/server.crt",
+      "key": "./certs/server.key"
+    }
+  },
+  "security": {
+    "jwtSecret": "CHANGE_ME_IN_PRODUCTION_USE_LONG_RANDOM_STRING",
+    "tokenExpiry": "1h",
+    "refreshTokenExpiry": "7d",
+    "maxFailedAttempts": 5,
+    "lockoutDuration": 300000
+  },
+  "llm": {
+    "provider": "openai",
+    "apiKey": "YOUR_OPENAI_API_KEY",
+    "model": "gpt-4",
+    "maxTokens": 500,
+    "temperature": 0.7,
+    "localFallback": true
+  },
+  "logging": {
+    "level": "info",
+    "auditLog": "./logs/audit.json",
+    "errorLog": "./logs/error.log",
+    "combinedLog": "./logs/combined.log"
+  },
+  "devices": {
+    "heartbeatInterval": 30000,
+    "heartbeatTimeout": 90000,
+    "maxDevices": 10
+  },
+  "rateLimit": {
+    "windowMs": 60000,
+    "maxRequests": 100
+  }
+}

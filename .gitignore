@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+venv/
+env/
+*.egg-info/
+
+# Configuration
+config/config.json
+config.yaml
+*.env
+.env.local
+
+# Secrets
+*.key
+*.pem
+*.crt
+tokens/
+secrets/
+
+# Logs
+logs/
+*.log
+audit-*.json
+
+# Build
+dist/
+build/
+*.exe
+*.app
+*.apk
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testing
+coverage/
+.pytest_cache/
+.coverage
+
+# Certificates
+certs/*.key
+certs/*.crt
+!certs/README.md

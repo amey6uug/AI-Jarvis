@@ -1,0 +1,39 @@
+{
+  "host": "0.0.0.0",
+  "port": 8443,
+  "tls": {
+    "keyPath": "./config/keys/server.key",
+    "certPath": "./config/keys/server.crt",
+    "caPath": "./config/keys/ca.crt",
+    "requestCert": true,
+    "rejectUnauthorized": false
+  },
+  "database": {
+    "path": "./data/registry.db",
+    "encryptionKey": "CHANGE_ME_IN_PRODUCTION_USE_STRONG_KEY_HERE"
+  },
+  "audit": {
+    "logPath": "./logs/audit.log",
+    "hmacSecret": "CHANGE_ME_IN_PRODUCTION_USE_STRONG_SECRET_HERE",
+    "rotationSizeMB": 100
+  },
+  "pairing": {
+    "tokenExpirySeconds": 300,
+    "qrPrefix": "jarvis://"
+  },
+  "heartbeat": {
+    "intervalMs": 30000,
+    "timeoutMs": 90000
+  },
+  "ai": {
+    "stt": {
+      "engine": "none"
+    },
+    "llm": {
+      "engine": "none"
+    },
+    "tts": {
+      "engine": "none"
+    }
+  }
+}

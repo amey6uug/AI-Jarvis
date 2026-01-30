@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Production configuration with certificate pinning -->
+    <domain-config cleartextTrafficPermitted="false">
+        <!-- Your orchestrator domain - update with actual domain -->
+        <domain includeSubdomains="true">jarvis.local</domain>
+        <domain includeSubdomains="true">localhost</domain>
+        
+        <!-- Trust user-installed certificates for pairing -->
+        <trust-anchors>
+            <!-- Trust system certificates -->
+            <certificates src="system" />
+            <!-- Trust user certificates during pairing -->
+            <certificates src="user" />
+        </trust-anchors>
+        
+        <!-- Certificate pinning (SHA-256 fingerprints) -->
+        <!-- Update these with your actual certificate fingerprints -->
+        <pin-set expiration="2025-12-31">
+            <!-- Add your server's certificate SHA-256 hash here -->
+            <!-- Example: <pin digest="SHA-256">base64EncodedHash==</pin> -->
+        </pin-set>
+    </domain-config>
+    
+    <!-- Development configuration (debug builds only) -->
+    <debug-overrides>
+        <trust-anchors>
+            <!-- Trust user certificates for testing -->
+            <certificates src="user" />
+            <certificates src="system" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

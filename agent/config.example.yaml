@@ -1,0 +1,53 @@
+# Jarvis Agent Configuration
+# Copy this to config.yaml and update with your settings
+
+# Orchestrator connection
+orchestrator:
+  url: "ws://localhost:3000"
+  use_tls: false
+  reconnect_interval: 5  # seconds
+  heartbeat_interval: 30  # seconds
+
+# Device authentication
+device:
+  id: "my-laptop"  # Unique device identifier
+  token: "YOUR_DEVICE_TOKEN_HERE"  # Generate using orchestrator/scripts/generate-token.js
+  capabilities:
+    - web_access
+    - app_launch
+    - screen_capture
+    - notifications
+    - system_info
+    - keyboard_control
+    - file_read
+
+# Security settings
+security:
+  whitelist_apps:
+    - notepad
+    - notepad.exe
+    - chrome
+    - firefox
+    - code
+    - "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  blocked_paths:
+    - "C:\\Windows\\System32"
+    - "/etc"
+    - "/usr/bin"
+  max_screenshot_size: 5242880  # 5MB
+  require_confirmation:
+    - type_text
+    - run_app
+
+# Logging
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  file: "./logs/agent.log"
+  max_size: 10485760  # 10MB
+  backup_count: 5
+
+# Performance
+performance:
+  screenshot_quality: 85  # JPEG quality 1-100
+  command_timeout: 30  # seconds
+  max_concurrent_commands: 3

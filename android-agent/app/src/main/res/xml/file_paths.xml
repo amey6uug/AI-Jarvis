@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Internal app storage -->
+    <files-path name="internal_files" path="." />
+    
+    <!-- Cache directory -->
+    <cache-path name="cache" path="." />
+    
+    <!-- External storage (for screenshots, recordings) -->
+    <external-path name="external_files" path="." />
+    <external-cache-path name="external_cache" path="." />
+    
+    <!-- Screenshots directory -->
+    <external-files-path name="screenshots" path="screenshots/" />
+    
+    <!-- Recordings directory -->
+    <external-files-path name="recordings" path="recordings/" />
+</paths>
