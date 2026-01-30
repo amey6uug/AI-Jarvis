@@ -2,7 +2,7 @@
 
 A secure, local-first AI assistant that controls your laptop and mobile devices through voice and text commands.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yourusername/AI-Jarvis/blob/main/Jarvis_NextGen_Colab.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amey6uug/AI-Jarvis/blob/main/Jarvis_NextGen_Colab.ipynb)
 
 ## 🌍 UN SDG Goals Alignment
 

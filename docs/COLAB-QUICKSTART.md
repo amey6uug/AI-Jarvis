@@ -8,7 +8,7 @@ This guide helps you run the Jarvis Next Gen AI project in Google Colab for test
 
 **Main Notebook**: [`Jarvis_NextGen_Colab.ipynb`](../Jarvis_NextGen_Colab.ipynb)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yourusername/AI-Jarvis/blob/main/Jarvis_NextGen_Colab.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amey6uug/AI-Jarvis/blob/main/Jarvis_NextGen_Colab.ipynb)
 
 ## 🎯 What You Can Do in Colab
 
